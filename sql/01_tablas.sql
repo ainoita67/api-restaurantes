@@ -100,7 +100,7 @@ CREATE TABLE pedido (
     id          INT AUTO_INCREMENT,
     fecha_hora  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     pagado      BOOLEAN  NOT NULL DEFAULT FALSE,
-    total       DECIMAL(8,2) NOT NULL DEFAULT 0,   -- lo mantienen los triggers
+    total       DECIMAL(8,2) NOT NULL DEFAULT 0,   -- lo recalculan los procedimientos
     login_mesa  VARCHAR(50) NOT NULL,
     CONSTRAINT pk_pedido PRIMARY KEY (id),
     CONSTRAINT fk9_pedido_mesa FOREIGN KEY (login_mesa)
@@ -111,7 +111,7 @@ CREATE TABLE pedido (
 -- el cocinero empieza/termina el plato y cuando el camarero lo sirve.
 CREATE TABLE detalle_pedido (
     id_pedido           INT NOT NULL,
-    id                  INT NOT NULL,             -- 1, 2, 3... dentro de cada pedido (trigger)
+    id                  INT NOT NULL,             -- 1, 2, 3... dentro de cada pedido (lo asigna sp_anadir_producto)
     cantidad            INT NOT NULL,
     estado              VARCHAR(20) NOT NULL DEFAULT 'pendiente',
     precio_unitario     DECIMAL(6,2) NOT NULL DEFAULT 0,  -- se copia del producto (trigger)
