@@ -10,15 +10,16 @@ API en Java con Javalin y JDBC que conecta la app Android con la base de datos M
    2. `02_funciones_triggers_procedimientos.sql`
    3. `datos_prueba.sql`
 3. Abrir el proyecto en IntelliJ IDEA y recargar Maven.
-4. Ejecutar `GenerarHash.java`, copiar el hash que imprime y lanzar el `UPDATE` del final de `datos_prueba.sql`.
-5. Ejecutar `Main.java`. La API queda escuchando en `http://localhost:8080`.
+4. Ejecutar `Main.java`. La API queda escuchando en `http://localhost:8080`.
 
 ## Estructura
 
 - `Main.java`: rutas de la API.
 - `Consultas.java`: todas las consultas SQL.
 - `Db.java`: conexión con MariaDB.
-- `GenerarHash.java`: genera el hash de la contraseña de prueba.
+- `GenerarHash.java`: genera el hash bcrypt de una contraseña, por si hace falta otra de prueba.
+
+Todos los usuarios de prueba (`mesa1`, `mesa2`, `cocinero1`, `camarero1`) tienen la contraseña `1234`.
 
 ## Ramas
 

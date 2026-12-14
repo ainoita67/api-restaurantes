@@ -26,12 +26,12 @@ INSERT INTO contener_alergeno (id_producto, id_alergeno)
 
 INSERT IGNORE INTO rol (rol) VALUES ('cocinero'), ('camarero'), ('encargado'), ('administrador');
 
--- Contraseña provisional: se cambia por el hash real con el UPDATE del final
+-- Todos los usuarios de prueba tienen la contraseña 1234 (guardada como hash bcrypt)
 INSERT INTO usuario (login, contrasena, tipo, id_restaurante) VALUES
-    ('mesa1', 'PENDIENTE', 'mesa', 1),
-    ('mesa2', 'PENDIENTE', 'mesa', 1),
-    ('cocinero1', 'PENDIENTE', 'empleado', 1),
-    ('camarero1', 'PENDIENTE', 'empleado', 1);
+    ('mesa1', '$2a$10$6Met0FMlg79iP81hLnsfreSQeEXBC08WS.XzD0YcFJez/HnnnKIhG', 'mesa', 1),
+    ('mesa2', '$2a$10$6Met0FMlg79iP81hLnsfreSQeEXBC08WS.XzD0YcFJez/HnnnKIhG', 'mesa', 1),
+    ('cocinero1', '$2a$10$6Met0FMlg79iP81hLnsfreSQeEXBC08WS.XzD0YcFJez/HnnnKIhG', 'empleado', 1),
+    ('camarero1', '$2a$10$6Met0FMlg79iP81hLnsfreSQeEXBC08WS.XzD0YcFJez/HnnnKIhG', 'empleado', 1);
 
 INSERT INTO mesa (login, numero, capacidad, descripcion) VALUES
     ('mesa1', 1, 4, 'Junto a la ventana'),
@@ -40,7 +40,3 @@ INSERT INTO mesa (login, numero, capacidad, descripcion) VALUES
 INSERT INTO empleado (login, nombre, apellidos, id_rol) VALUES
     ('cocinero1', 'Ana', 'García López', (SELECT id FROM rol WHERE rol = 'cocinero')),
     ('camarero1', 'Luis', 'Pérez Ruiz', (SELECT id FROM rol WHERE rol = 'camarero'));
-
--- Ejecutad GenerarHash.java, copiad el texto que imprime y pegadlo aquí.
--- Todos los usuarios de prueba tendrán la contraseña 1234.
--- UPDATE usuario SET contrasena = 'PEGAR_AQUI_EL_HASH';
